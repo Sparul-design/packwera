@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packwera | Premium Startup Packaging Sourcing</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React and ReactDOM CDNs -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <!-- Babel CDN (For on-the-fly JSX compilation inside browser) -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-[#070A13] text-slate-100 font-sans selection:bg-pink-500 selection:text-white">
+
+    <div id="root"></div>
+
+    <!-- React Application Code with Babel Compilation -->
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // --- Custom Inline SVG Icons (Replacing Lucide React imports for CDN stability) ---
+        const Package = ({ size = 24, className = "" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+        );
+
+        const Leaf = ({ size = 24, className = "" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 2 2 4a7 7 0 0 1-7 7h-3"></path>
+                <path d="M11 20H4a2 2 0 0 1-2-2V5c0-1.1.9-2 2-2h7"></path>
+            </svg>
+        );
+
+        const Globe = ({ size = 24, className = "" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+        );
+
+        const Compass = ({ size = 24, className = "" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+            </svg>
+        );
+
+        const Sparkles = ({ size = 24, className = "" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>
+                <path d="m5 3 1 2.5L8.5 6 6 7 5 9.5 4 7 1.5 6 4 5.5z"></path>
+                <path d="m19 17 1 2.5 2.5.5-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"></path>
+            </svg>
+        );
+
+        const ChevronRight = ({ size = 24, className = "" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+        );
+
+        const Calculator = ({ size = 24, className = "" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                <line x1="8" y1="6" x2="16" y2="6"></line>
+                <line x1="16" y1="14" x2="16" y2="18"></line>
+                <path d="M16 10h.01"></path>
+                <path d="M12 10h.01"></path>
+                <path d="M8 10h.01"></path>
+                <path d="M12 14h.01"></path>
+                <path d="M8 14h.01"></path>
+                <path d="M12 18h.01"></path>
+                <path d="M8 18h.01"></path>
+            </svg>
+        );
+
+        const Layers = ({ size = 24, className = "" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+        );
+
+        const Tag = ({ size = 24, className = "" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                <line x1="7" y1="7" x2="7.01" y2="7"></line>
+            </svg>
+        );
+
+        const Coffee = ({ size = 24, className = "" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                <line x1="6" y1="1" x2="6" y2="4"></line>
+                <line x1="10" y1="1" x2="10" y2="4"></line>
+                <line x1="14" y1="1" x2="14" y2="4"></line>
+            </svg>
+        );
+
+        const ShoppingBag = ({ size = 24, className = "" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+        );
+
+        const ArrowRight = ({ size = 24, className = "" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+        );
+
+        const CheckCircle2 = ({ size = 24, className = "" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+        );
+
+        const Truck = ({ size = 24, className = "" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <rect x="1" y="3" width="15" height="13"></rect>
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+        );
+
+        const Clock = ({ size = 24, className = "" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+        );
+
+        const MessageSquare = ({ size = 24, className = "" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+        );
+
+        const Send = ({ size = 24, className = "" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+        );
+
+        const X = ({ size = 24, className = "" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        );
+
+        const Menu = ({ size = 24, className = "" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        );
+
+        const Palette = ({ size = 24, className = "" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 14.7255 3.09032 17.1962 4.85857 19C5.33758 19.484 5.31137 20.2642 4.88214 20.7303L4.85434 20.7602C4.30324 21.3533 4.35418 22 5.1585 22H12Z"></path>
+                <circle cx="7.5" cy="10.5" r="1.5" fill="currentColor"></circle>
+                <circle cx="11.5" cy="7.5" r="1.5" fill="currentColor"></circle>
+                <circle cx="16.5" cy="9.5" r="1.5" fill="currentColor"></circle>
+            </svg>
+        );
+
+        const Eye = ({ size = 24, className = "" }) => (
+            <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+        );
+
+
+        // --- App Component Container ---
+        function App() {
+            const [activeTab, setActiveTab] = useState('all');
+            const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+            const [showSuccessModal, setShowSuccessModal] = useState(false);
+            const [modalMessage, setModalMessage] = useState('');
+
+            const [industry, setIndustry] = useState('cosmetics');
+            const [pkgType, setPkgType] = useState('rigid');
+            const [quantity, setQuantity] = useState(1000);
+            const [customFinish, setCustomFinish] = useState('matte');
+            const [sustainableOption, setSustainableOption] = useState(true);
+
+            const [previewColor, setPreviewColor] = useState('pink'); 
+            const [glareIntensity, setGlareIntensity] = useState('satin'); 
+
+            const [sampleStep, setSampleStep] = useState(1);
+            const [selectedSamples, setSelectedSamples] = useState([]);
+            const [sampleDetails, setSampleDetails] = useState({ name: '', email: '', company: '', notes: '' });
+
+            const [chatMessages, setChatMessages] = useState([
+                { sender: 'bot', text: "Hi there! I'm PackBot, your global packaging advisor. What industry are you launching in today?" }
+            ]);
+            const [chatInput, setChatInput] = useState('');
+
+            const products = [
+                {
+                    id: 'rigid-skincare',
+                    category: 'plastics',
+                    name: 'Luxury PCR Skincare Pots',
+                    desc: 'Post-Consumer Recycled plastics with premium thick-walled tactile design.',
+                    moq: 500,
+                    leadTime: '14 Days',
+                    impact: '75% Lower Carbon Footprint',
+                    colors: ['Amber', 'Frosted Clear', 'Satin Soft Pink', 'Deep Matte Black'],
+                    features: ['Airless Pumps Available', 'FDA Compliant', 'UV Protection Coating'],
+                    rating: '4.9',
+                },
+                {
+                    id: 'fmcg-tubes',
+                    category: 'plastics',
+                    name: 'Bio-Resin Squeeze Tubes',
+                    desc: 'Sugarcane-based renewable resin tubes optimized for skincare & FMCG creams.',
+                    moq: 1000,
+                    leadTime: '18 Days',
+                    impact: '100% Recyclable with standard plastics',
+                    colors: ['Satin Soft Pink', 'Matte Sage', 'Custom Pantone'],
+                    features: ['Flip-top or Wooden Caps', 'High-Barrier EVA Layer', 'Offset printing'],
+                    rating: '4.8',
+                },
+                {
+                    id: 'holographic-labels',
+                    category: 'labels',
+                    name: 'High-Fidelity Product Labels',
+                    desc: 'Waterproof, oil-resistant luxury labels with optional gold-foil, tactile embossing, or holographic layers.',
+                    moq: 250,
+                    leadTime: '5 Days',
+                    impact: 'Sourced from FSC-certified forests',
+                    colors: ['Gold Foil', 'Holographic', 'Textured Linen', 'Satin Soft Pink'],
+                    features: ['Aggressive cosmetic-grade adhesive', 'Zero setup fees', 'Rotary die-cutting'],
+                    rating: '5.0',
+                },
+                {
+                    id: 'restaurant-boxes',
+                    category: 'food',
+                    name: 'Compostable Leak-Proof Craft Boxes',
+                    desc: 'Plant-fiber lined heat-resistant food boxes optimized for aesthetic restaurant takeaway.',
+                    moq: 500,
+                    leadTime: '10 Days',
+                    impact: '100% Home Compostable within 90 days',
+                    colors: ['Natural Kraft', 'Minimalist Off-White', 'Satin Soft Pink Limited'],
+                    features: ['Steam vents integrated', 'Oil and grease repellent', 'Microwave safe'],
+                    rating: '4.7',
+                },
+                {
+                    id: 'boutique-mailers',
+                    category: 'apparel',
+                    name: 'Rigid Boutique Apparel Mailers',
+                    desc: 'Ultra-tough, luxury presentation envelopes with double adhesive pull-strips for effortless customer returns.',
+                    moq: 300,
+                    leadTime: '8 Days',
+                    impact: 'Made from 100% recycled paperboard',
+                    colors: ['Midnight Black', 'Satin Soft Pink', 'Raw Kraft', 'Eucalyptus'],
+                    features: ['Custom interior patterns', 'Water-resistant outer finish', 'Heavy-duty protection'],
+                    rating: '4.9',
+                },
+                {
+                    id: 'luxury-gift-boxes',
+                    category: 'apparel',
+                    name: 'Magnetic Structured Gift Boxes',
+                    desc: 'Collapsible rigid board boxes for high-end boutique clothing and unboxing wow-factor.',
+                    moq: 200,
+                    leadTime: '15 Days',
+                    impact: 'Glue-free collapsible assembly cuts shipping emissions by 60%',
+                    colors: ['Satin Soft Pink', 'Deep Gold Accents', 'Minimal Charcoal'],
+                    features: ['Ribbon closure options', 'Metallic hot-stamping', 'Velvet inserts available'],
+                    rating: '5.0',
+                },
+            ];
+
+            const calculatePricing = () => {
+                let basePricePerUnit = 0.85;
+                if (pkgType === 'rigid') basePricePerUnit = 1.45;
+                if (pkgType === 'tubes') basePricePerUnit = 1.10;
+                if (pkgType === 'labels') basePricePerUnit = 0.15;
+                if (pkgType === 'food') basePricePerUnit = 0.45;
+                if (pkgType === 'apparel') basePricePerUnit = 1.85;
+
+                let quantityDiscountMultiplier = 1.0;
+                if (quantity >= 5000) quantityDiscountMultiplier = 0.65;
+                else if (quantity >= 2500) quantityDiscountMultiplier = 0.75;
+                else if (quantity >= 1000) quantityDiscountMultiplier = 0.85;
+                else if (quantity >= 500) quantityDiscountMultiplier = 0.95;
+
+                let finishPremium = 0;
+                if (customFinish === 'foil' || customFinish === 'embossed') finishPremium = 0.12;
+                if (customFinish === 'matte') finishPremium = 0.04;
+
+                const finalUnitCost = (basePricePerUnit * quantityDiscountMultiplier + finishPremium) * (sustainableOption ? 1.05 : 1.0);
+                const totalOrder = finalUnitCost * quantity;
+                const carbonSaved = Math.round(quantity * (sustainableOption ? 0.38 : 0.05));
+                const leadTimeDays = quantity > 5000 ? 18 : quantity > 2000 ? 14 : 10;
+
+                return {
+                    unitCost: finalUnitCost.toFixed(2),
+                    totalCost: totalOrder.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
+                    carbon: carbonSaved,
+                    leadTime: leadTimeDays,
+                    toolingFee: 0,
+                };
+            };
+
+            const currentEst = calculatePricing();
+
+            const handleSetPkgType = (type) => {
+                setPkgType(type);
+                const element = document.getElementById('estimator');
+                if (element) {
+                    element.scrollIntoView({ behavior: 'smooth' });
+                }
+            };
+
+            const handleSendMessage = () => {
+                if (!chatInput.trim()) return;
+                const newUserMsg = { sender: 'user', text: chatInput };
+                setChatMessages((prev) => [...prev, newUserMsg]);
+                setChatInput('');
+
+                setTimeout(() => {
+                    let replyText = "That's exciting! At Packwera, we love helping startups scale. Could you tell me a bit more about your ideal low-MOQ target?";
+                    const lower = chatInput.toLowerCase();
+
+                    if (lower.includes('food') || lower.includes('restaurant') || lower.includes('takeaway')) {
+                        replyText = "For food and cloud kitchens, our plant-fiber lined craft boxes are fantastic. Fully compostable, and our startup MOQs start at just 500 units. We offer beautiful Satin Soft Pink accents for trendy dining spots!";
+                    } else if (lower.includes('skincare') || lower.includes('beauty') || lower.includes('cream') || lower.includes('pink')) {
+                        replyText = "Skincare startups absolutely love our custom Satin Soft Pink containers and sugarcane-resin squeeze tubes. The velvet satin-finish gives high-end tactile quality. Standard MOQs start at just 500 units!";
+                    } else if (lower.includes('apparel') || lower.includes('clothing') || lower.includes('clothing brand')) {
+                        replyText = "Congratulations on the clothing line! Our luxury custom mailers feature dual tear-strips (perfect for returns) and rigid structures. You can configure them in our premium Satin Pink finish!";
+                    } else if (lower.includes('sample') || lower.includes('test')) {
+                        replyText = "We highly recommend ordering our 'Startup Launch Kit' for just $15! It contains physical samples of all our finishes, including Satin Soft Pink, and gets credited back on your first run.";
+                    } else if (lower.includes('moq') || lower.includes('minimum')) {
+                        replyText = "We offer ultra-low MOQs starting at 250 units for labels and 500 for rigid cosmetics! Standard industry minimums are 10,000, so we love giving startups this leverage.";
+                    }
+
+                    setChatMessages((prev) => [...prev, { sender: 'bot', text: replyText }]);
+                }, 800);
+            };
+
+            const toggleSampleSelection = (type) => {
+                if (selectedSamples.includes(type)) {
+                    setSelectedSamples(selectedSamples.filter((t) => t !== type));
+                } else {
+                    setSelectedSamples([...selectedSamples, type]);
+                }
+            };
+
+            const handleSampleKitSubmit = (e) => {
+                e.preventDefault();
+                if (selectedSamples.length === 0) {
+                    triggerModal("Please select at least one packaging sample to customize your launch kit.");
+                    return;
+                }
+                setModalMessage(`🚀 Fantastic Choice! Your bespoke Packwera Starter Kit configuration (containing: ${selectedSamples.join(', ')}) in Satin Soft Pink Finish has been submitted. Our global logistics team will dispatch this within 24 hours to ${sampleDetails.email}. Keep an eye on your inbox!`);
+                setShowSuccessModal(true);
+                setSampleStep(1);
+                setSelectedSamples([]);
+                setSampleDetails({ name: '', email: '', company: '', notes: '' });
+            };
+
+            const triggerModal = (msg) => {
+                setModalMessage(msg);
+                setShowSuccessModal(true);
+            };
+
+            return (
+                <div className="min-h-screen">
+                    {/* GLOBAL BANNER */}
+                    <div className="bg-gradient-to-r from-pink-600 via-emerald-950 to-indigo-950 text-white text-xs py-2 px-4 text-center tracking-wide font-medium flex items-center justify-center gap-2">
+                        <span className="bg-[#F59E0B] text-black px-1.5 py-0.5 rounded text-[10px] font-bold">SOFT LAUNCH ACTIVE</span>
+                        <span>$0 Plate Setup & Tooling Fees for Custom Labels & Boutique Packaging. Worldwide shipping.</span>
+                    </div>
+
+                    {/* HEADER NAVIGATION */}
+                    <header className="sticky top-0 z-40 bg-[#070A13]/90 backdrop-blur-md border-b border-slate-800/80 transition-all">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+                            {/* Logo */}
+                            <div className="flex items-center gap-3 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+                                <div className="relative flex items-center justify-center w-11 h-11 rounded-xl bg-gradient-to-tr from-pink-400 to-emerald-400 text-[#070A13] font-black shadow-lg shadow-pink-500/20">
+                                    <Package size={22} className="text-slate-900" />
+                                    <div className="absolute -top-1 -right-1 w-3 h-3 bg-pink-400 rounded-full animate-ping"></div>
+                                </div>
+                                <div>
+                                    <span className="text-2xl font-bold tracking-tight text-white">
+                                        PACK<span className="text-pink-400">WERA</span>
+                                    </span>
+                                    <p className="text-[10px] text-slate-400 tracking-wider uppercase font-semibold">Startup Ready • Global Scale</p>
+                                </div>
+                            </div>
+
+                            {/* Desktop Nav */}
+                            <nav className="hidden md:flex items-center gap-8">
+                                <a href="#solutions" className="text-sm font-medium text-slate-300 hover:text-pink-400 transition-colors">Solutions</a>
+                                <a href="#estimator" className="text-sm font-medium text-slate-300 hover:text-pink-400 transition-colors">Interactive Studio</a>
+                                <a href="#samplekit" className="text-sm font-medium text-slate-300 hover:text-pink-400 transition-colors">Sample Kits</a>
+                                <a href="#sustainability" className="text-sm font-medium text-slate-300 hover:text-pink-400 transition-colors">Global Logistics</a>
+                                <a href="#packbot" className="text-sm font-medium text-slate-300 hover:text-pink-400 transition-colors">AI Advisor</a>
+                            </nav>
+
+                            {/* CTAs */}
+                            <div className="hidden md:flex items-center gap-4">
+                                <a href="#samplekit" className="px-4 py-2 text-sm font-medium text-slate-300 border border-slate-700 hover:border-pink-400 rounded-lg hover:text-pink-400 transition-all duration-300">
+                                    Order Pink Trial Kit
+                                </a>
+                                <a href="#estimator" className="bg-pink-500 hover:bg-pink-400 text-slate-950 px-5 py-2 rounded-lg text-sm font-bold shadow-lg shadow-pink-500/20 transition-all duration-300 flex items-center gap-1.5">
+                                    Configure Studio <ChevronRight size={16} />
+                                </a>
+                            </div>
+
+                            {/* Mobile Menu Button */}
+                            <button className="md:hidden text-slate-400 hover:text-white" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+                                {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                            </button>
+                        </div>
+
+                        {/* Mobile Nav Overlay */}
+                        {mobileMenuOpen && (
+                            <div className="md:hidden absolute top-full left-0 w-full bg-[#070A13] border-b border-slate-800 py-6 px-4 flex flex-col gap-4 shadow-xl z-50">
+                                <a href="#solutions" className="text-lg font-medium text-slate-300 py-2 border-b border-slate-800" onClick={() => setMobileMenuOpen(false)}>Solutions</a>
+                                <a href="#estimator" className="text-lg font-medium text-slate-300 py-2 border-b border-slate-800" onClick={() => setMobileMenuOpen(false)}>Interactive Studio</a>
+                                <a href="#samplekit" className="text-lg font-medium text-slate-300 py-2 border-b border-slate-800" onClick={() => setMobileMenuOpen(false)}>Sample Kits</a>
+                                <a href="#sustainability" className="text-lg font-medium text-slate-300 py-2 border-b border-slate-800" onClick={() => setMobileMenuOpen(false)}>Global Logistics</a>
+                                <div className="flex flex-col gap-3 pt-4">
+                                    <a href="#samplekit" onClick={() => setMobileMenuOpen(false)} className="w-full text-center py-2.5 text-sm font-medium text-slate-300 border border-slate-700 rounded-lg hover:border-pink-400">Order Pink Trial Kit</a>
+                                    <a href="#estimator" onClick={() => setMobileMenuOpen(false)} className="w-full text-center py-2.5 bg-pink-500 text-slate-950 rounded-lg text-sm font-bold">Configure Studio</a>
+                                </div>
+                            </div>
+                        )}
+                    </header>
+
+                    {/* HERO SECTION */}
+                    <section className="relative overflow-hidden pt-12 pb-24 md:py-32">
+                        <div className="absolute top-1/4 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-pink-500/10 rounded-full blur-[120px] pointer-events-none"></div>
+                        <div className="absolute top-1/3 right-10 w-[300px] h-[300px] bg-emerald-500/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                            <div className="grid md:grid-cols-12 gap-12 items-center">
+                                {/* Left Content Column */}
+                                <div className="md:col-span-7 flex flex-col justify-center text-left">
+                                    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-pink-950/50 border border-pink-500/30 text-pink-300 text-xs font-semibold w-fit mb-6">
+                                        <Sparkles size={14} className="text-pink-400 animate-pulse" />
+                                        <span>Next-Gen Packaging Ecosystem for D2C Startups</span>
+                                    </div>
+
+                                    <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1] mb-6">
+                                        Satin-Finish Premium Packaging. <br />
+                                        <span className="bg-gradient-to-r from-pink-400 via-rose-300 to-indigo-400 bg-clip-text text-transparent">
+                                            Low MOQ & High Fidelity.
+                                        </span>
+                                    </h1>
+
+                                    <p className="text-lg text-slate-300 mb-8 max-w-xl leading-relaxed">
+                                        Empowering modern founders with luxurious satin-texture jars, cosmetic squeeze tubes, eco takeaway boxes, and boutique presentation packaging starting from just 250 units.
+                                    </p>
+
+                                    <div className="flex flex-col sm:flex-row gap-4 mb-12">
+                                        <a href="#estimator" className="bg-pink-500 hover:bg-pink-400 text-slate-950 font-bold px-8 py-4 rounded-xl shadow-xl shadow-pink-500/10 hover:shadow-pink-500/20 transition-all flex items-center justify-center gap-2 group">
+                                            Configure Packaging Live
+                                            <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+                                        </a>
+                                        <a href="#samplekit" className="bg-slate-900 hover:bg-slate-800 text-slate-100 border border-slate-700 hover:border-slate-500 px-8 py-4 rounded-xl font-semibold transition-all flex items-center justify-center gap-2">
+                                            Order Satin Pink Trial Kit ($15)
+                                        </a>
+                                    </div>
+
+                                    <div className="grid grid-cols-3 gap-6 pt-8 border-t border-slate-800">
+                                        <div>
+                                            <h3 className="text-2xl font-bold text-white">250</h3>
+                                            <p className="text-xs text-slate-400 mt-1 font-medium">Boutique Min. MOQ</p>
+                                        </div>
+                                        <div>
+                                            <h3 className="text-2xl font-bold text-pink-400">Zero</h3>
+                                            <p className="text-xs text-slate-400 mt-1 font-medium">Plate Setup Fees</p>
+                                        </div>
+                                        <div>
+                                            <h3 className="text-2xl font-bold text-emerald-400">Carbon</h3>
+                                            <p className="text-xs text-slate-400 mt-1 font-medium">Fully Neutral Freight</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Right Graphic Column: Interactive Dynamic Visual Preview Studio */}
+                                <div className="md:col-span-5 relative">
+                                    <div className="relative bg-gradient-to-b from-[#111827] to-[#0A0F1D] border border-slate-800/85 rounded-3xl p-6 shadow-2xl shadow-pink-950/5">
+                                        <div className="absolute -top-4 -right-4 bg-pink-500/10 border border-pink-500/30 backdrop-blur-md px-4 py-2 rounded-xl text-xs font-semibold text-pink-300 flex items-center gap-1.5">
+                                            <Palette size={14} className="text-pink-400" />
+                                            <span>Satin Soft Pink (Default Preset)</span>
+                                        </div>
+
+                                        {/* VISUAL MOCKUP COMPONENT */}
+                                        <div className="w-full bg-[#070A13] rounded-2xl p-6 border border-slate-800 aspect-square flex flex-col justify-between relative overflow-hidden group">
+                                            <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-35"></div>
+                                            <div className="flex items-center justify-between relative z-10">
+                                                <span className="text-[10px] tracking-widest text-slate-500 font-mono">SPEC: PK-{pkgType.toUpperCase()}-2026</span>
+                                                <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-pink-950/60 text-pink-400 font-mono border border-pink-500/20 flex items-center gap-1">
+                                                    <span className="w-1.5 h-1.5 rounded-full bg-pink-400 animate-pulse"></span>
+                                                    SATIN MOCKUP
+                                                </span>
+                                            </div>
+
+                                            {/* Dynamic High-Fidelity SVG Illustrations */}
+                                            <div className="my-auto flex justify-center relative z-10 h-56 items-center">
+                                                <svg className="hidden">
+                                                    <defs>
+                                                        <linearGradient id="satin-pink" x1="15%" y1="0%" x2="85%" y2="100%">
+                                                            <stop offset="0%" stopColor="#FCE7F3" />
+                                                            <stop offset="25%" stopColor="#F9A8D4" />
+                                                            <stop offset="55%" stopColor="#F472B6" />
+                                                            <stop offset="80%" stopColor="#DB2777" />
+                                                            <stop offset="100%" stopColor="#9D174D" />
+                                                        </linearGradient>
+                                                        <linearGradient id="sig-emerald" x1="15%" y1="0%" x2="85%" y2="100%">
+                                                            <stop offset="0%" stopColor="#D1FAE5" />
+                                                            <stop offset="35%" stopColor="#34D399" />
+                                                            <stop offset="70%" stopColor="#059669" />
+                                                            <stop offset="100%" stopColor="#064E3B" />
+                                                        </linearGradient>
+                                                        <linearGradient id="midnight-obsidian" x1="15%" y1="0%" x2="85%" y2="100%">
+                                                            <stop offset="0%" stopColor="#4B5563" />
+                                                            <stop offset="35%" stopColor="#1F2937" />
+                                                            <stop offset="70%" stopColor="#111827" />
+                                                            <stop offset="100%" stopColor="#030712" />
+                                                        </linearGradient>
+                                                        <linearGradient id="luxe-gold" x1="15%" y1="0%" x2="85%" y2="100%">
+                                                            <stop offset="0%" stopColor="#FEF3C7" />
+                                                            <stop offset="35%" stopColor="#F59E0B" />
+                                                            <stop offset="70%" stopColor="#D97706" />
+                                                            <stop offset="100%" stopColor="#78350F" />
+                                                        </linearGradient>
+                                                        <linearGradient id="gold-foil" x1="0%" y1="100%" x2="100%" y2="0%">
+                                                            <stop offset="0%" stopColor="#FBBF24" />
+                                                            <stop offset="50%" stopColor="#FDE68A" />
+                                                            <stop offset="100%" stopColor="#D97706" />
+                                                        </linearGradient>
+                                                        <linearGradient id="satin-highlight" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.3" />
+                                                            <stop offset="50%" stopColor="#ffffff" stopOpacity="0.0" />
+                                                            <stop offset="100%" stopColor="#ffffff" stopOpacity="0.4" />
+                                                        </linearGradient>
+                                                    </defs>
+                                                </svg>
+
+                                                {pkgType === 'rigid' && (
+                                                    <svg width="200" height="200" viewBox="0 0 200 200" fill="none" className="transition-all duration-500 drop-shadow-[0_8px_24px_rgba(244,114,182,0.15)]">
+                                                        <rect x="50" y="70" width="100" height="90" rx="20" fill={`url(#${previewColor === 'pink' ? 'satin-pink' : previewColor === 'emerald' ? 'sig-emerald' : previewColor === 'gold' ? 'luxe-gold' : 'midnight-obsidian'})`} />
+                                                        <rect x="50" y="70" width="100" height="90" rx="20" fill="url(#satin-highlight)" style={{ mixBlendMode: 'overlay' }} />
+                                                        <rect x="60" y="60" width="80" height="12" rx="4" fill="#1e293b" opacity="0.6" />
+                                                        <rect x="54" y="40" width="92" height="22" rx="6" fill={customFinish === 'foil' ? 'url(#gold-foil)' : '#1E293B'} />
+                                                        <rect x="54" y="40" width="92" height="2" fill="#ffffff" opacity="0.2" />
+                                                        <rect x="65" y="90" width="70" height="50" rx="4" fill="#0F172A" fillOpacity="0.85" stroke={customFinish === 'foil' ? 'url(#gold-foil)' : 'transparent'} strokeWidth="1.5" />
+                                                        <line x1="75" y1="105" x2="125" y2="105" stroke="#E2E8F0" strokeWidth="2" strokeLinecap="round" />
+                                                        <line x1="75" y1="115" x2="115" y2="115" stroke="#94A3B8" strokeWidth="1.5" strokeLinecap="round" />
+                                                        <line x1="75" y1="125" x2="100" y2="125" stroke="#94A3B8" strokeWidth="1.5" strokeLinecap="round" />
+                                                        <circle cx="120" cy="125" r="3" fill="#F472B6" />
+                                                    </svg>
+                                                )}
+
+                                                {pkgType === 'tubes' && (
+                                                    <svg width="200" height="200" viewBox="0 0 200 200" fill="none" className="transition-all duration-500 drop-shadow-[0_8px_24px_rgba(244,114,182,0.15)]">
+                                                        <path d="M60 40H140V46H60V40Z" fill="#334155" />
+                                                        <path d="M60 44L72 150H128L140 44H60Z" fill={`url(#${previewColor === 'pink' ? 'satin-pink' : previewColor === 'emerald' ? 'sig-emerald' : previewColor === 'gold' ? 'luxe-gold' : 'midnight-obsidian'})`} />
+                                                        <path d="M60 44L72 150H128L140 44H60Z" fill="url(#satin-highlight)" style={{ mixBlendMode: 'overlay' }} />
+                                                        <rect x="80" y="150" width="40" height="18" rx="3" fill={customFinish === 'foil' ? 'url(#gold-foil)' : '#1E293B'} />
+                                                        <line x1="86" y1="150" x2="86" y2="168" stroke="#000000" strokeOpacity="0.2" />
+                                                        <line x1="94" y1="150" x2="94" y2="168" stroke="#000000" strokeOpacity="0.2" />
+                                                        <line x1="106" y1="150" x2="106" y2="168" stroke="#000000" strokeOpacity="0.2" />
+                                                        <line x1="114" y1="150" x2="114" y2="168" stroke="#000000" strokeOpacity="0.2" />
+                                                        <path d="M100 85C110 85 115 75 115 75C115 75 105 78 100 85Z" fill="#34D399" />
+                                                        <path d="M100 85C90 85 85 75 85 75C85 75 95 78 100 85Z" fill="#10B981" />
+                                                        <line x1="100" y1="83" x2="100" y2="105" stroke="#334155" strokeWidth="1.5" />
+                                                        <text x="100" y="118" fill="#F8FAFC" fontSize="7" fontWeight="bold" textAnchor="middle" letterSpacing="1">ORGANIC BIO-RESIN</text>
+                                                    </svg>
+                                                )}
+
+                                                {pkgType === 'labels' && (
+                                                    <svg width="200" height="200" viewBox="0 0 200 200" fill="none" className="transition-all duration-500 drop-shadow-[0_8px_24px_rgba(244,114,182,0.15)]">
+                                                        <path d="M65 170V70C65 55 80 40 100 40C120 40 135 55 135 70V170H65Z" fill="#111827" stroke="#1E293B" strokeWidth="3" />
+                                                        <path d="M68 167V100C90 105 110 95 132 100V167H68Z" fill="#1F2937" opacity="0.5" />
+                                                        <rect x="72" y="90" width="56" height="65" rx="6" fill={`url(#${previewColor === 'pink' ? 'satin-pink' : previewColor === 'emerald' ? 'sig-emerald' : previewColor === 'gold' ? 'luxe-gold' : 'midnight-obsidian'})`} stroke={customFinish === 'foil' ? 'url(#gold-foil)' : '#E2E8F0'} strokeWidth={customFinish === 'foil' ? '2.5' : '1'} />
+                                                        <rect x="72" y="90" width="56" height="65" rx="6" fill="url(#satin-highlight)" style={{ mixBlendMode: 'overlay' }} />
+                                                        <circle cx="100" cy="112" r="10" fill={customFinish === 'foil' ? 'url(#gold-foil)' : '#1e293b'} />
+                                                        <text x="100" y="115" fill="#FFFFFF" fontSize="8" fontWeight="black" textAnchor="middle">P</text>
+                                                        <line x1="82" y1="132" x2="118" y2="132" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" />
+                                                        <line x1="82" y1="138" x2="112" y2="138" stroke="#FFFFFF" strokeOpacity="0.8" strokeWidth="1" strokeLinecap="round" />
+                                                        <line x1="82" y1="144" x2="102" y2="144" stroke="#FFFFFF" strokeOpacity="0.6" strokeWidth="1" strokeLinecap="round" />
+                                                    </svg>
+                                                )}
+
+                                                {pkgType === 'food' && (
+                                                    <svg width="200" height="200" viewBox="0 0 200 200" fill="none" className="transition-all duration-500 drop-shadow-[0_8px_24px_rgba(244,114,182,0.15)]">
+                                                        <path d="M50 80L80 50H120L150 80L135 150H65L50 80Z" fill={`url(#${previewColor === 'pink' ? 'satin-pink' : previewColor === 'emerald' ? 'sig-emerald' : previewColor === 'gold' ? 'luxe-gold' : 'midnight-obsidian'})`} />
+                                                        <path d="M50 80L80 50H120L150 80L135 150H65L50 80Z" fill="url(#satin-highlight)" style={{ mixBlendMode: 'overlay' }} />
+                                                        <path d="M46 76L48 82L65 152H135L152 82L154 76H46Z" stroke="#334155" strokeWidth="2" />
+                                                        <line x1="90" y1="62" x2="110" y2="62" stroke="#ffffff" strokeOpacity="0.3" strokeWidth="2" strokeLinecap="round" />
+                                                        <line x1="93" y1="68" x2="107" y2="68" stroke="#ffffff" strokeOpacity="0.3" strokeWidth="2" strokeLinecap="round" />
+                                                        <rect x="85" y="50" width="30" height="103" fill="#1E293B" opacity="0.9" />
+                                                        <line x1="90" y1="70" x2="110" y2="70" stroke="#F472B6" strokeWidth="2" />
+                                                        <line x1="90" y1="80" x2="105" y2="80" stroke="#E2E8F0" strokeWidth="1" />
+                                                        <line x1="90" y1="90" x2="102" y2="90" stroke="#E2E8F0" strokeWidth="1" />
+                                                        <line x1="90" y1="100" x2="107" y2="100" stroke="#E2E8F0" strokeWidth="1" />
+                                                        <path d="M100 135C103 135 105 132 105 132C105 132 102 133 100 135Z" fill="#34D399" />
+                                                        <path d="M100 135C97 135 95 132 95 132C95 132 98 133 100 135Z" fill="#10B981" />
+                                                    </svg>
+                                                )}
+
+                                                {pkgType === 'apparel' && (
+                                                    <svg width="200" height="200" viewBox="0 0 200 200" fill="none" className="transition-all duration-500 drop-shadow-[0_8px_24px_rgba(244,114,182,0.15)]">
+                                                        <path d="M100 25L165 55L100 85L35 55L100 25Z" fill={`url(#${previewColor === 'pink' ? 'satin-pink' : previewColor === 'emerald' ? 'sig-emerald' : previewColor === 'gold' ? 'luxe-gold' : 'midnight-obsidian'})`} />
+                                                        <path d="M100 25L165 55L100 85L35 55L100 25Z" fill="url(#satin-highlight)" style={{ mixBlendMode: 'overlay' }} />
+                                                        <path d="M35 55L100 85V155L35 125V55Z" fill="#0F172A" fillOpacity="0.4" stroke="#1E293B" strokeWidth="1.5" />
+                                                        <path d="M100 85L165 55V125L100 155V85Z" fill={`url(#${previewColor === 'pink' ? 'satin-pink' : previewColor === 'emerald' ? 'sig-emerald' : previewColor === 'gold' ? 'luxe-gold' : 'midnight-obsidian'})`} opacity="0.85" />
+                                                        <path d="M100 85L165 55V125L100 155V85Z" fill="url(#satin-highlight)" style={{ mixBlendMode: 'overlay' }} />
+                                                        <path d="M100 25L100 85L100 155" stroke={customFinish === 'foil' ? 'url(#gold-foil)' : '#FFFFFF'} strokeWidth="5" strokeLinecap="round" strokeOpacity="0.9" />
+                                                        <path d="M35 55L100 85L165 55" stroke={customFinish === 'foil' ? 'url(#gold-foil)' : '#FFFFFF'} strokeWidth="5" strokeLinecap="round" strokeOpacity="0.9" />
+                                                        <circle cx="100" cy="55" r="7" fill={customFinish === 'foil' ? 'url(#gold-foil)' : '#E2E8F0'} />
+                                                        <path d="M100 55C90 40 85 45 95 55Z" fill={customFinish === 'foil' ? 'url(#gold-foil)' : '#F1F5F9'} />
+                                                        <path d="M100 55C110 40 115 45 105 55Z" fill={customFinish === 'foil' ? 'url(#gold-foil)' : '#F1F5F9'} />
+                                                    </svg>
+                                                )}
+                                            </div>
+
+                                            {/* Dynamic interactive Studio Controls */}
+                                            <div className="flex flex-col gap-3 border-t border-slate-900 pt-4 relative z-10">
+                                                <div className="flex justify-between items-center">
+                                                    <div>
+                                                        <p className="text-[10px] text-slate-500 uppercase tracking-widest">Satin Color Way</p>
+                                                        <div className="flex items-center gap-1.5 mt-1">
+                                                            {[
+                                                                { id: 'pink', color: 'bg-pink-400', label: 'Satin Pink' },
+                                                                { id: 'emerald', color: 'bg-emerald-400', label: 'Emerald' },
+                                                                { id: 'gold', color: 'bg-amber-400', label: 'Gold Foil' },
+                                                                { id: 'obsidian', color: 'bg-slate-700', label: 'Obsidian' },
+                                                            ].map((col) => (
+                                                                <button
+                                                                    key={col.id}
+                                                                    type="button"
+                                                                    onClick={() => setPreviewColor(col.id)}
+                                                                    title={col.label}
+                                                                    className={`w-5 h-5 rounded-full ${col.color} border-2 transition-transform ${
+                                                                        previewColor === col.id ? 'border-white scale-125' : 'border-transparent hover:scale-110'
+                                                                    }`}
+                                                                />
+                                                            ))}
+                                                        </div>
+                                                    </div>
+
+                                                    <div className="text-right">
+                                                        <p className="text-[10px] text-slate-500 uppercase tracking-widest">Finish Coating</p>
+                                                        <div className="flex gap-1 mt-1 bg-slate-900 p-0.5 rounded-lg border border-slate-800">
+                                                            {['satin', 'gloss', 'matte'].map((gl) => (
+                                                                <button
+                                                                    key={gl}
+                                                                    type="button"
+                                                                    onClick={() => setGlareIntensity(gl)}
+                                                                    className={`text-[9px] uppercase px-1.5 py-0.5 rounded font-mono font-bold transition-colors ${
+                                                                        glareIntensity === gl 
+                                                                            ? 'bg-pink-500 text-slate-950' 
+                                                                            : 'text-slate-400 hover:text-white'
+                                                                    }`}
+                                                                >
+                                                                    {gl}
+                                                                </button>
+                                                            ))}
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div className="flex justify-between items-end text-xs pt-1">
+                                                    <div>
+                                                        <p className="text-slate-500 text-[9px] uppercase tracking-widest">Selected Material</p>
+                                                        <p className="text-slate-200 font-bold">100% Bio-Sourced Kraft</p>
+                                                    </div>
+                                                    <div className="text-right">
+                                                        <p className="text-slate-500 text-[9px] uppercase tracking-widest">Est. Lead Time</p>
+                                                        <p className="font-bold text-pink-400">10-14 Business Days</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div className="grid grid-cols-2 gap-3 mt-4 text-[11px] text-slate-400">
+                                            <div className="flex items-center gap-1.5 bg-[#090D16] p-2 rounded-lg border border-slate-900">
+                                                <CheckCircle2 size={12} className="text-pink-400" />
+                                                <span>Food Safe & FDA Certified</span>
+                                            </div>
+                                            <div className="flex items-center gap-1.5 bg-[#090D16] p-2 rounded-lg border border-slate-900">
+                                                <CheckCircle2 size={12} className="text-pink-400" />
+                                                <span>Satin Finish Proofs Included</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* SOLUTION DIRECTORIES BENTO GRID */}
+                    <section id="solutions" className="py-24 bg-[#090E1A] border-y border-slate-900 relative">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="text-center max-w-3xl mx-auto mb-16">
+                                <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4 tracking-tight">One Portal. Four Tailored Startup Categories.</h2>
+                                <p className="text-base text-slate-400 leading-relaxed">We specialize across key startup niches, ensuring you benefit from high manufacturing standards, compliant food coatings, luxury cosmetic pumps, or boutique heavy-duty textiles.</p>
+                            </div>
+
+                            <div className="flex flex-wrap justify-center gap-2 mb-12">
+                                {[
+                                    { id: 'all', label: 'All Solutions' },
+                                    { id: 'plastics', label: 'Rigid Plastics & Tubes' },
+                                    { id: 'labels', label: 'High-Fidelity Labels' },
+                                    { id: 'food', label: 'Food & Takeaway' },
+                                    { id: 'apparel', label: 'Boutique Apparel' }
+                                ].map((tab) => (
+                                    <button
+                                        key={tab.id}
+                                        onClick={() => setActiveTab(tab.id)}
+                                        className={`px-5 py-2.5 rounded-xl text-sm font-semibold tracking-wide transition-all ${
+                                            activeTab === tab.id 
+                                                ? 'bg-pink-500 text-slate-950 shadow-lg shadow-pink-500/10' 
+                                                : 'bg-slate-900 text-slate-400 hover:text-white border border-slate-800'
+                                        }`}
+                                    >
+                                        {tab.label}
+                                    </button>
+                                ))}
+                            </div>
+
+                            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                {products
+                                    .filter((p) => activeTab === 'all' || p.category === activeTab)
+                                    .map((product) => (
+                                        <div key={product.id} className="bg-[#0D1322] border border-slate-800 hover:border-slate-700/80 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group">
+                                            <div>
+                                                <div className="flex justify-between items-start mb-4">
+                                                    <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                                                        product.category === 'plastics' ? 'bg-pink-950 text-pink-400 border border-pink-500/20' :
+                                                        product.category === 'labels' ? 'bg-indigo-950 text-indigo-400 border border-indigo-500/20' :
+                                                        product.category === 'food' ? 'bg-amber-950 text-amber-400 border border-amber-500/20' :
+                                                        'bg-rose-950 text-rose-400 border border-rose-500/20'
+                                                    }`}>
+                                                        {product.category === 'plastics' ? 'FMCG Plastics & Tubes' :
+                                                         product.category === 'labels' ? 'High-Fi Labels' :
+                                                         product.category === 'food' ? 'Eco-Food/Restaurant' :
+                                                         'Apparel & Boutique'}
+                                                    </span>
+                                                    <div className="flex items-center gap-1 text-xs text-slate-400">
+                                                        <span className="text-[#F59E0B]">★</span>
+                                                        <span className="font-semibold">{product.rating}</span>
+                                                    </div>
+                                                </div>
+
+                                                <h3 className="text-xl font-bold text-white mb-2 group-hover:text-pink-400 transition-colors">{product.name}</h3>
+                                                <p className="text-sm text-slate-400 mb-6 leading-relaxed">{product.desc}</p>
+
+                                                <div className="space-y-2 mb-6">
+                                                    {product.features.map((feature, idx) => (
+                                                        <div key={idx} className="flex items-center gap-2 text-xs text-slate-300">
+                                                            <CheckCircle2 size={13} className="text-pink-500" />
+                                                            <span>{feature}</span>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            </div>
+
+                                            <button type="button" onClick={() => handleSetPkgType(product.category === 'plastics' ? 'rigid' : product.category)} className="w-full py-2.5 mb-4 bg-slate-900 hover:bg-pink-500/10 text-xs font-semibold text-slate-300 hover:text-pink-400 border border-slate-800 hover:border-pink-500/30 rounded-xl transition-all flex items-center justify-center gap-2">
+                                                <Eye size={12} />
+                                                <span>Load Spec in Visual Studio</span>
+                                            </button>
+
+                                            <div className="pt-4 border-t border-slate-800/80 flex justify-between items-center text-xs">
+                                                <div>
+                                                    <p className="text-slate-500 text-[9px] uppercase tracking-wider">Startup MOQ</p>
+                                                    <p className="font-bold text-white text-sm">{product.moq} Units</p>
+                                                </div>
+                                                <div className="text-center">
+                                                    <p className="text-slate-500 text-[9px] uppercase tracking-wider">Eco Benefit</p>
+                                                    <p className="font-medium text-pink-400 text-xs flex items-center gap-0.5 justify-center">
+                                                        <Leaf size={10} /> Satin Compostable
+                                                    </p>
+                                                </div>
+                                                <div className="text-right">
+                                                    <p className="text-slate-500 text-[9px] uppercase tracking-wider">Sourcing Lead</p>
+                                                    <p className="font-bold text-indigo-400 text-sm">{product.leadTime}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* DYNAMIC ESTIMATOR SECTION */}
+                    <section id="estimator" className="py-24 bg-gradient-to-b from-[#070A13] to-[#0D1426] relative">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="text-center max-w-2xl mx-auto mb-16">
+                                <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">Instant Price & Impact Estimator</h2>
+                                <p className="text-slate-400">Select your requirements and calculate real-time custom quotes instantly. Adjust quantities dynamically to see volume discounts.</p>
+                            </div>
+
+                            <div className="grid lg:grid-cols-12 gap-8 items-start">
+                                {/* Input Configurator */}
+                                <div className="lg:col-span-7 bg-[#090D16] border border-slate-800 p-8 rounded-3xl space-y-8">
+                                    <div>
+                                        <label className="block text-xs uppercase tracking-wider text-slate-400 font-bold mb-3">1. Select Startup Industry</label>
+                                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                            {[
+                                                { id: 'cosmetics', label: 'Cosmetics / Skincare', icon: Layers },
+                                                { id: 'fmcg', label: 'FMCG / Retail', icon: Tag },
+                                                { id: 'food', label: 'Food & Dining', icon: Coffee },
+                                                { id: 'boutique', label: 'Boutique Apparel', icon: ShoppingBag }
+                                            ].map((ind) => (
+                                                <button
+                                                    key={ind.id}
+                                                    onClick={() => setIndustry(ind.id)}
+                                                    className={`p-3 rounded-xl border flex flex-col items-center gap-2 text-center transition-all ${
+                                                        industry === ind.id 
+                                                            ? 'bg-pink-950/40 border-pink-500 text-pink-400' 
+                                                            : 'border-slate-800 bg-slate-900/40 text-slate-400 hover:text-white'
+                                                    }`}
+                                                >
+                                                    <ind.icon size={18} />
+                                                    <span className="text-[11px] font-bold tracking-tight">{ind.label}</span>
+                                                </button>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label className="block text-xs uppercase tracking-wider text-slate-400 font-bold mb-3">2. Packaging Spec Category</label>
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                            {[
+                                                { id: 'rigid', label: 'Rigid Plastics (Pots, Flasks)', desc: 'From 500 units • Perfect for creams & balms' },
+                                                { id: 'tubes', label: 'Bio-Resin Squeeze Tubes', desc: 'From 1,000 units • Clean FMCG aesthetics' },
+                                                { id: 'labels', label: 'Custom Premium Product Labels', desc: 'From 250 units • Metallic or textured laminates' },
+                                                { id: 'food', label: 'Compostable Restaurant Containers', desc: 'From 500 units • Poly-free leak barrier' },
+                                                { id: 'apparel', label: 'Specialized Boutique Box/Mailers', desc: 'From 200 units • Rigid magnetic structures' }
+                                            ].map((pType) => (
+                                                <button
+                                                    key={pType.id}
+                                                    onClick={() => setPkgType(pType.id)}
+                                                    className={`p-4 rounded-xl border text-left transition-all flex flex-col justify-center ${
+                                                        pkgType === pType.id 
+                                                            ? 'bg-pink-950/40 border-pink-500 text-pink-400' 
+                                                            : 'border-slate-800 bg-slate-900/40 text-slate-400 hover:text-white'
+                                                    }`}
+                                                >
+                                                    <span className="text-sm font-bold block mb-1">{pType.label}</span>
+                                                    <span className="text-xs text-slate-500 block leading-tight">{pType.desc}</span>
+                                                </button>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <div className="flex justify-between items-center mb-3">
+                                            <label className="block text-xs uppercase tracking-wider text-slate-400 font-bold">3. Volume (Units)</label>
+                                            <span className="bg-pink-500/10 border border-pink-500/20 text-pink-400 px-2 py-0.5 rounded text-xs font-mono font-bold">{quantity.toLocaleString()} units</span>
+                                        </div>
+                                        <input 
+                                            type="range" 
+                                            min="250" 
+                                            max="10000" 
+                                            step="250"
+                                            value={quantity} 
+                                            onChange={(e) => setQuantity(Number(e.target.value))}
+                                            className="w-full accent-pink-500 bg-slate-800 h-2 rounded-lg cursor-pointer"
+                                        />
+                                    </div>
+
+                                    <div className="grid sm:grid-cols-2 gap-6">
+                                        <div>
+                                            <label className="block text-xs uppercase tracking-wider text-slate-400 font-bold mb-3">4. Specialty Finish</label>
+                                            <select 
+                                                value={customFinish} 
+                                                onChange={(e) => setCustomFinish(e.target.value)}
+                                                className="w-full bg-slate-900 border border-slate-800 text-slate-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-pink-500"
+                                            >
+                                                <option value="matte">Soft-Touch Luxe Satin Matte Finish</option>
+                                                <option value="gloss">High-Gloss UV Protective Glaze</option>
+                                                <option value="foil">Hot Metallic Gold/Silver Foil Stamping</option>
+                                                <option value="embossed">De-bossed Tactile Structural Engraving</option>
+                                            </select>
+                                        </div>
+
+                                        <div>
+                                            <label className="block text-xs uppercase tracking-wider text-slate-400 font-bold mb-3">5. Material Sourcing</label>
+                                            <div className="flex items-center justify-between p-3.5 bg-slate-900 border border-slate-800 rounded-xl">
+                                                <div className="flex items-center gap-2">
+                                                    <Leaf className={sustainableOption ? "text-pink-400" : "text-slate-500"} size={18} />
+                                                    <div>
+                                                        <span className="text-xs font-semibold block text-slate-300">100% Eco-Recycled</span>
+                                                        <span className="text-[10px] text-slate-500 block">PCR / Bio-Compostable base</span>
+                                                    </div>
+                                                </div>
+                                                <input 
+                                                    type="checkbox" 
+                                                    checked={sustainableOption} 
+                                                    onChange={(e) => setSustainableOption(e.target.checked)}
+                                                    className="w-4 h-4 accent-pink-500 cursor-pointer"
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Sidebar Proposal Receipt */}
+                                <div className="lg:col-span-5 bg-[#0D1426] border-2 border-pink-500/30 p-8 rounded-3xl relative overflow-hidden">
+                                    <h3 className="text-lg font-extrabold text-white mb-6 flex items-center gap-2">
+                                        <Calculator size={18} className="text-pink-400" />
+                                        <span>Packwera Proposal Invoice</span>
+                                    </h3>
+
+                                    <div className="space-y-4 border-b border-slate-800 pb-6 mb-6">
+                                        <div className="flex justify-between text-sm">
+                                            <span className="text-slate-400">Target Industry:</span>
+                                            <span className="text-white capitalize font-semibold">{industry}</span>
+                                        </div>
+                                        <div className="flex justify-between text-sm">
+                                            <span className="text-slate-400">Spec Selected:</span>
+                                            <span className="text-white font-semibold">
+                                                {pkgType === 'rigid' ? 'Rigid PCR Skincare Pots' :
+                                                 pkgType === 'tubes' ? 'Sugarcane Squeeze Tubes' :
+                                                 pkgType === 'labels' ? 'High-Fi Product Labels' :
+                                                 pkgType === 'food' ? 'Eco Takeaway Containers' :
+                                                 'Boutique Apparel Mailers'}
+                                            </span>
+                                        </div>
+                                        <div className="flex justify-between text-sm">
+                                            <span className="text-slate-400">Production Volume:</span>
+                                            <span className="text-pink-400 font-mono font-bold">{quantity.toLocaleString()} units</span>
+                                        </div>
+                                        <div className="flex justify-between text-sm">
+                                            <span className="text-slate-400">Tooling & Plate Fee:</span>
+                                            <span className="text-[#F59E0B] font-semibold flex items-center gap-1">
+                                                <span className="line-through text-slate-500 font-normal text-xs">$350</span>
+                                                $0 (Launch Active)
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div className="space-y-4 mb-8">
+                                        <div className="flex justify-between items-baseline">
+                                            <span className="text-slate-400 text-xs uppercase tracking-wider font-bold">Est. Cost Per Unit:</span>
+                                            <span className="text-3xl font-black text-pink-400 font-mono">${currentEst.unitCost}</span>
+                                        </div>
+                                        <div className="flex justify-between items-baseline border-t border-slate-800/80 pt-4">
+                                            <span className="text-slate-400 text-xs uppercase tracking-wider font-bold">Est. Project Total:</span>
+                                            <div className="text-right">
+                                                <span className="text-2xl font-black text-white font-mono">${currentEst.totalCost}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <button onClick={() => triggerModal(`📋 Quote Confirmed for ${quantity.toLocaleString()} units in Satin Soft Pink! Our design engineers will verify artwork formats (.AI, .PDF) and secure your soft-launch tooling discount.`)} className="w-full py-4 rounded-xl bg-pink-500 hover:bg-pink-400 text-slate-950 font-bold text-center transition-all flex items-center justify-center gap-2">
+                                        Proceed with Quote Configuration <ArrowRight size={18} />
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* SAMPLE WIZARD */}
+                    <section id="samplekit" className="py-24 bg-[#090E1A] border-y border-slate-900 relative">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="text-center max-w-3xl mx-auto mb-16">
+                                <span className="text-xs uppercase tracking-widest text-pink-400 font-bold bg-pink-950/50 px-3 py-1 rounded-full border border-pink-500/20">Aesthetic Test Kits</span>
+                                <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-4 mb-4">Build Your Bespoke Startup Launch Kit</h2>
+                                <p className="text-slate-400">Order a physical trial box of finishes, containers, and materials in Satin Soft Pink for just $15, fully refundable on your first batch run.</p>
+                            </div>
+
+                            <div className="bg-[#070A13] border border-slate-800 rounded-3xl p-6 md:p-12 max-w-4xl mx-auto">
+                                <div className="flex justify-between items-center mb-8 pb-6 border-b border-slate-900">
+                                    <div className={`flex items-center gap-2 text-sm font-bold ${sampleStep >= 1 ? 'text-pink-400' : 'text-slate-600'}`}>
+                                        <span className="w-6 h-6 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-xs font-mono">1</span>
+                                        <span>Choose Types</span>
+                                    </div>
+                                    <div className={`flex items-center gap-2 text-sm font-bold ${sampleStep >= 2 ? 'text-pink-400' : 'text-slate-600'}`}>
+                                        <span className="w-6 h-6 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-xs font-mono">2</span>
+                                        <span>Select Finishes</span>
+                                    </div>
+                                    <div className={`flex items-center gap-2 text-sm font-bold ${sampleStep >= 3 ? 'text-pink-400' : 'text-slate-600'}`}>
+                                        <span className="w-6 h-6 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-xs font-mono">3</span>
+                                        <span>Delivery Details</span>
+                                    </div>
+                                </div>
+
+                                <form onSubmit={handleSampleKitSubmit}>
+                                    {sampleStep === 1 && (
+                                        <div className="space-y-6">
+                                            <div className="grid sm:grid-cols-2 gap-4">
+                                                {[
+                                                    { id: 'PCR Skincare Pot', label: 'Luxury Thick-walled PCR Jar', category: 'Rigid Plastics' },
+                                                    { id: 'Bio Squeeze Tube', label: 'Renewable Sugarcane Squeeze Tube', category: 'Flexible Tubes' },
+                                                    { id: 'Premium Label Sheet', label: 'Assorted Label Swatches (Foil, Matte)', category: 'Labels' },
+                                                    { id: 'Boutique Apparel Mailer', label: 'Heavy-Duty Luxury Apparel Mailer', category: 'Apparel Pack' }
+                                                ].map((item) => (
+                                                    <div 
+                                                        key={item.id}
+                                                        onClick={() => toggleSampleSelection(item.id)}
+                                                        className={`p-4 rounded-xl border cursor-pointer transition-all flex justify-between items-center ${
+                                                            selectedSamples.includes(item.id) 
+                                                                ? 'bg-pink-950/30 border-pink-500 text-pink-400' 
+                                                                : 'bg-slate-900/50 border-slate-800 hover:border-slate-700 text-slate-300'
+                                                        }`}
+                                                    >
+                                                        <div>
+                                                            <span className="text-xs uppercase text-slate-500 font-mono tracking-wider block">{item.category}</span>
+                                                            <span className="text-sm font-bold block">{item.label}</span>
+                                                        </div>
+                                                        <div className={`w-5 h-5 rounded-full border flex items-center justify-center ${
+                                                            selectedSamples.includes(item.id) ? 'bg-pink-500 border-pink-500 text-slate-950' : 'border-slate-700'
+                                                        }`}>
+                                                            {selectedSamples.includes(item.id) && <span className="text-[10px] font-bold">✓</span>}
+                                                        </div>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                            <div className="flex justify-end pt-6">
+                                                <button type="button" onClick={() => setSampleStep(2)} className="px-6 py-3 bg-slate-900 hover:bg-slate-800 text-pink-400 border border-slate-800 rounded-xl font-bold flex items-center gap-2">
+                                                    Continue to Finishes <ChevronRight size={16} />
+                                                </button>
+                                            </div>
+                                        </div>
+                                    )}
+
+                                    {sampleStep === 2 && (
+                                        <div className="space-y-6">
+                                            <div className="grid sm:grid-cols-2 gap-6">
+                                                <div>
+                                                    <label className="block text-xs uppercase tracking-wider text-slate-400 font-bold mb-3">Custom Texture Swatches</label>
+                                                    {['Tactile Kraft Grain', 'Satin Velvet Soft-Touch', 'UV High-Refraction Gloss'].map((tex) => (
+                                                        <label key={tex} className="flex items-center gap-3 p-3 bg-slate-900/60 rounded-xl border border-slate-800 cursor-pointer mb-2 block">
+                                                            <input type="checkbox" className="accent-pink-500" defaultChecked />
+                                                            <span className="text-xs font-semibold text-slate-300">{tex}</span>
+                                                        </label>
+                                                    ))}
+                                                </div>
+                                                <div>
+                                                    <label className="block text-xs uppercase tracking-wider text-slate-400 font-bold mb-3">Eco Certifications</label>
+                                                    {['Include PCR Certificate details', 'Ocean-bound cleanup report'].map((ecoOpt) => (
+                                                        <label key={ecoOpt} className="flex items-center gap-3 p-3 bg-slate-900/60 rounded-xl border border-slate-800 cursor-pointer mb-2 block">
+                                                            <input type="checkbox" className="accent-pink-500" defaultChecked />
+                                                            <span className="text-xs font-semibold text-slate-300">{ecoOpt}</span>
+                                                        </label>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                            <div className="flex justify-between pt-6 border-t border-slate-900">
+                                                <button type="button" onClick={() => setSampleStep(1)} className="px-6 py-3 bg-slate-900 hover:bg-slate-800 text-slate-400 rounded-xl font-bold">Back</button>
+                                                <button type="button" onClick={() => setSampleStep(3)} className="px-6 py-3 bg-slate-900 hover:bg-slate-800 text-pink-400 border border-slate-800 rounded-xl font-bold flex items-center gap-2">
+                                                    Shipping Details <ChevronRight size={16} />
+                                                </button>
+                                            </div>
+                                        </div>
+                                    )}
+
+                                    {sampleStep === 3 && (
+                                        <div className="space-y-6">
+                                            <div className="grid sm:grid-cols-2 gap-4">
+                                                <div>
+                                                    <label className="block text-xs text-slate-400 font-semibold mb-2">Work Email</label>
+                                                    <input 
+                                                        type="email" required 
+                                                        value={sampleDetails.email} 
+                                                        onChange={(e) => setSampleDetails({...sampleDetails, email: e.target.value})}
+                                                        className="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-pink-500 text-slate-200" 
+                                                        placeholder="you@startupbrand.com" 
+                                                    />
+                                                </div>
+                                                <div>
+                                                    <label className="block text-xs text-slate-400 font-semibold mb-2">Company Name</label>
+                                                    <input 
+                                                        type="text" required 
+                                                        value={sampleDetails.company} 
+                                                        onChange={(e) => setSampleDetails({...sampleDetails, company: e.target.value})}
+                                                        className="w-full bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-pink-500 text-slate-200" 
+                                                        placeholder="Cosmetics Corp" 
+                                                    />
+                                                </div>
+                                            </div>
+                                            <div className="flex justify-between pt-6 border-t border-slate-900">
+                                                <button type="button" onClick={() => setSampleStep(2)} className="px-6 py-3 bg-slate-900 hover:bg-slate-800 text-slate-400 rounded-xl font-bold">Back</button>
+                                                <button type="submit" className="px-8 py-3.5 bg-pink-500 hover:bg-pink-400 text-slate-950 rounded-xl font-bold flex items-center gap-2">
+                                                    Verify & Order Starter Pack ($15) <ArrowRight size={18} />
+                                                </button>
+                                            </div>
+                                        </div>
+                                    )}
+                                </form>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* CHATBOT AI ADVISOR */}
+                    <section id="packbot" className="py-24 bg-[#070A13] border-t border-slate-900 relative">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div className="text-center max-w-2xl mx-auto mb-16">
+                                <h2 className="text-3xl sm:text-4xl font-extrabold text-white mt-4 mb-4">Consult PackBot AI Advisor</h2>
+                                <p className="text-slate-400">Not sure which substrate is right for your active formulas? Ask PackBot now.</p>
+                            </div>
+
+                            <div className="max-w-3xl mx-auto bg-[#090D16] border border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
+                                <div className="bg-gradient-to-r from-pink-900 to-indigo-950 p-4 border-b border-slate-800 flex items-center justify-between">
+                                    <h4 className="text-sm font-bold text-white">PackBot AI Expert</h4>
+                                    <span className="text-[10px] font-mono text-slate-400 bg-slate-950 px-2 py-0.5 rounded border border-slate-800">ONLINE</span>
+                                </div>
+
+                                <div className="h-[320px] overflow-y-auto p-6 space-y-4 bg-[#070A13] flex flex-col">
+                                    {chatMessages.map((msg, index) => (
+                                        <div key={index} className={`max-w-[85%] rounded-2xl p-4 text-xs leading-relaxed ${
+                                            msg.sender === 'bot' 
+                                                ? 'bg-slate-900 border border-slate-800 text-slate-300 mr-auto' 
+                                                : 'bg-pink-500 text-slate-950 font-medium ml-auto'
+                                        }`}>
+                                            {msg.text}
+                                        </div>
+                                    ))}
+                                </div>
+
+                                <div className="p-4 bg-slate-900 border-t border-slate-800 flex gap-2">
+                                    <input 
+                                        type="text" 
+                                        value={chatInput}
+                                        onChange={(e) => setChatInput(e.target.value)}
+                                        onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
+                                        placeholder="Ask PackBot about materials, MOQs, custom configurations..."
+                                        className="flex-1 bg-[#070A13] border border-slate-800 rounded-xl px-4 py-3 text-xs text-slate-200 focus:outline-none focus:border-pink-500"
+                                    />
+                                    <button onClick={handleSendMessage} className="bg-pink-500 hover:bg-pink-400 text-slate-950 px-4 rounded-xl flex items-center justify-center transition-all">
+                                        <Send size={16} />
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* FOOTER */}
+                    <footer className="bg-[#05070D] border-t border-slate-900 py-16 text-slate-500 text-xs">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+                            <p>© 2026 Packwera Global Ltd. Sourced and clearances fully coordinated worldwide.</p>
+                        </div>
+                    </footer>
+
+                    {/* POPUP SUCCESS MODAL */}
+                    {showSuccessModal && (
+                        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 z-50">
+                            <div className="bg-[#0D1322] border-2 border-pink-500/40 p-8 rounded-3xl max-w-lg w-full relative space-y-6">
+                                <button onClick={() => setShowSuccessModal(false)} className="absolute top-4 right-4 text-slate-400 hover:text-white"><X size={20} /></button>
+                                <p className="text-sm text-slate-300 leading-relaxed bg-[#070A13] p-4 rounded-xl border border-slate-850">{modalMessage}</p>
+                                <button onClick={() => setShowSuccessModal(false)} className="w-full py-3 bg-pink-500 text-slate-950 font-bold rounded-xl">Close Window</button>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            );
+        }
+
+        // --- Render Application to DOM ---
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
